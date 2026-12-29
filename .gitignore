@@ -1,0 +1,5 @@
+data/raw/
+data/orders.pkl
+__pycache__/
+*.pyc
+.pytest_cache/
