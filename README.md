@@ -23,6 +23,19 @@ Trained on the 553,114 lines before 2011-06-01, tested on the 252,435 lines afte
 
 So the top 10% of lines by score hold 12.6% cancellations against a 2.25% base rate in the same period: 5.6 times the base rate, and twice what the customer-history rule gets on its own.
 
+## The same model under two splits
+
+`split_compare.py` trains the logistic model twice on the same 805,549 lines, with the same features:
+
+| split | AUC |
+| --- | --- |
+| random 70/30 | 0.8486 |
+| everything before a date trains, everything after it tests | 0.8268 |
+
+The gap is 0.0218, smaller than I expected. Two reasons it is small here, and both are worth knowing before trusting the size of a gap on other data: the features are all earlier-history counts, so a test row only ever sees rows before itself whichever split is used, and a cancellation labels a row for 90 days after it, so on a random split a test row can be labelled by an event that happened during the training period.
+
+The time split is still the one quoted in this README, because a random split puts some test rows in the past relative to training rows, which cannot happen when the model is used.
+
 ## What the model sees
 
 Only what is known when the line is taken:
